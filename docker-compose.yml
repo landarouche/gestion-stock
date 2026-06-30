@@ -1,6 +1,8 @@
 services:
   # ─────────────────────────────────────────────────────────────
   # PostgreSQL — must be healthy before any other service starts
+  
+  #jctcgkuykkvykblinllfhrrdss
   # ─────────────────────────────────────────────────────────────
   postgres:
     image: postgres:16
