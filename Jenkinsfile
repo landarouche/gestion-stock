@@ -9,8 +9,8 @@ pipeline {
 
         stage('Clone Repository') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/landarouche/gestion-de-stock.git'
+                git branch: 'master',
+                    url: 'https://github.com/landarouche/gestion-stock.git'
             }
         }
 
@@ -18,6 +18,16 @@ pipeline {
             steps {
                 dir('backend-springboot') {
                     bat 'mvn clean install -DskipTests'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    dir('backend-springboot') {
+                        bat 'mvn sonar:sonar -Dsonar.projectKey=warehouse -Dsonar.projectName=warehouse'
+                    }
                 }
             }
         }
