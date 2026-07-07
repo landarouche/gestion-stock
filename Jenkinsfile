@@ -26,7 +26,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     dir('backend-springboot') {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=warehouse -Dsonar.projectName=warehouse -Dsonar.branch.name=master'
+                        bat 'mvn sonar:sonar -Dsonar.projectKey=warehouse -Dsonar.projectName=warehouse -Dsonar.token=sqa_599b848eccb94a6e0b740637aa4367377e77df49'
                     }
                 }
             }
