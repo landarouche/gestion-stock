@@ -26,17 +26,18 @@ pipeline {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     dir('backend-springboot') {
-                        bat 'mvn sonar:sonar -Dsonar.projectKey=warehouse -Dsonar.projectName=warehouse -Dsonar.token=TON_TOKEN'
+                        bat 'mvn sonar:sonar -Dsonar.projectKey=warehouse -Dsonar.projectName=warehouse -Dsonar.token=sqa_599b848eccb94a6e0b740637aa4367377e77df49'
                     }
                 }
             }
         }
 
         stage('Build Frontend') {
-            steps {
-                dir('frontend-react') {
-                    bat 'npm install'
-                    bat 'npm run build || echo "Build frontend ignoré"'
+                steps {
+                    dir('frontend-react') {
+                        bat 'npm install'
+                        bat 'npm run build & exit 0'
+                    }
                 }
             }
         }
